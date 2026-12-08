@@ -55,3 +55,12 @@
 - **Local only:** `tasks/hanukkah-mockups/` (mockups and screenshots) is not committed.
 - **What's next:** Owner checks the buttons on Testing, then push to main.
 - **Blockers:** None.
+
+## Session — 2026-12-07 (Hanukkah: Sat Dec 12 pickup day)
+- **Tool used:** Claude Code
+- **Branch:** `feat/hanukkah-dec-12` (commits b647a67 and 3d1183e), merged into `main` as b6610ee and pushed. The push also carried the earlier local commit 59e4359 (PROMPTING.md), which had not been pushed before.
+- **What was done:** Sat Dec 12 added as a pickup day on `/hanukkah`: the "Sat Dec 12" day chip and "Dec 4–6 and Dec 8–12" in `src/lib/hanukkah.js` (b647a67), and the mobile sticky bar "Pickup Dec 4 – 12" in `src/pages/Hanukkah.jsx` and the meta description "Pickup Dec 4–12" in `src/lib/seo.js` (3d1183e). The first edit missed the sticky bar and the meta description; the reviewer failed it, the builder fixed it, and the reviewer passed it. `npm ci` restored node_modules from the lockfile (no new packages).
+- **Verified:** `npm run build` passes (76 pages). `npm run lint` shows 35 errors, unchanged. Live page https://www.lumierepatisserie.ca/hanukkah checked with Playwright at 1440px and 375px: day chip "Sat Dec 12", "Dec 4–6 and Dec 8–12", "Pickup Dec 4 – Dec 12, closed Monday Dec 7", sticky bar "Pickup Dec 4 – 12", meta description "Pickup Dec 4–12". No stale Dec 11 range, and no horizontal overflow at 375px. Reviewer PASS.
+- **Not verified:** No real order for Dec 12 has been placed or observed. The poster `print/hanukkah-poster/round-2/mix-3-clean` (system repo) states no pickup dates, so it was not changed. The unused option `options/b-boutique.html` still says "Pickup December 4 – 11" and was left as is.
+- **What's next:** Decide on the out-of-date note "For Friday Dec 4, order by end of day Wednesday Dec 2" (`HANUKKAH_NOTE` in `src/lib/hanukkah.js`): change or remove it. It was left as is.
+- **Blockers:** None.
