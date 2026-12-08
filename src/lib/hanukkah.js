@@ -64,7 +64,7 @@ export const HANUKKAH_STEPS = [
 
 export const HANUKKAH_NOTE = {
   title: "Order at least 2 days before pickup",
-  text: "For Friday Dec 4, order by end of day Wednesday Dec 2.",
+  text: "For Saturday Dec 12, order by end of day Thursday Dec 10.",
 };
 
 export const HANUKKAH_CLOSING = {
