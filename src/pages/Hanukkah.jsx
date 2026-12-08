@@ -278,7 +278,7 @@ export default function Hanukkah() {
 
       <div className={`hk-sticky ${hideSticky ? "is-hidden" : ""}`}>
         <div>
-          <b>Pickup Dec 4 – 11</b>
+          <b>Pickup Dec 4 – 12</b>
           Pay in the shop
         </div>
         <PreOrderButton />
