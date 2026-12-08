@@ -30,6 +30,7 @@
 - Log decisions in tasks/decisions.md
 - Run `npm run lint` and `npm run build` before committing
 - Test at 1440px and 375px viewports
+- When a date or price changes, search all of src/ for every way it is written, not only src/lib/hanukkah.js (the sticky bar and the meta description hold their own copies)
 
 ## Do NOT
 - Install packages without documenting in decisions.md
