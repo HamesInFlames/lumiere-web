@@ -65,3 +65,9 @@
 - **What's next:** Nothing open for this change.
 - **Blockers:** None.
 - **Later the same day:** the order-ahead notice now reads "For Saturday Dec 12, order by end of day Thursday Dec 10." (was the Dec 4 example, out of date). Branch `fix/hanukkah-order-by-note`.
+
+## 2026-12-16 — Hanukkah season closed
+- **What was done:** Added `HANUKKAH_CLOSED` (true) and `HANUKKAH_CLOSED_MESSAGE` in `src/lib/hanukkah.js`. While closed: `/hanukkah` shows a short "pre-orders are closed" message with a link to the menu (the printed posters and QR codes still land on a real page), the header link is hidden, the prerendered page and nav match, and `/hanukkah` is left out of the sitemap. Meta title and description in `src/lib/seo.js` now say closed. The full pre-order page code is kept for next year.
+- **Verified:** `npm run build` passes (75 sitemap URLs, no /hanukkah). Changed files pass eslint; `npm run lint` still reports the same 35 errors as before this change, all in other files. Preview checked at 1440px and 375px: closed message shows, no "Pre-order now" button, no Hanukkah link in the header or on Home.
+- **Not done:** not deployed. The branch `claude/close-hanukkah-season` needs to be merged to main.
+- **Next year:** update dates, prices and the form URL in `src/lib/hanukkah.js`, restore the meta text in `src/lib/seo.js`, then set `HANUKKAH_CLOSED` to false.

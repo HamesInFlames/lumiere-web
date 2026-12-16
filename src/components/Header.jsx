@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { HANUKKAH_CLOSED } from "../lib/hanukkah";
 import "../styles/Header.css";
 
 export default function Header({ onHeight }) {
@@ -107,11 +108,13 @@ export default function Header({ onHeight }) {
                   <span className={`nav-underline ${isMenuActive ? "visible" : ""}`} />
                 </li>
 
-                {/* HANUKKAH PRE-ORDER */}
-                <li className="nav-item">
-                  <Link to="/hanukkah" className="nav-link" onClick={closeMenu}>Hanukkah Pre-Order</Link>
-                  <span className={`nav-underline ${isHanukkahActive ? "visible" : ""}`} />
-                </li>
+                {/* HANUKKAH PRE-ORDER (hidden once the season is closed) */}
+                {!HANUKKAH_CLOSED && (
+                  <li className="nav-item">
+                    <Link to="/hanukkah" className="nav-link" onClick={closeMenu}>Hanukkah Pre-Order</Link>
+                    <span className={`nav-underline ${isHanukkahActive ? "visible" : ""}`} />
+                  </li>
+                )}
 
                 {/* CONTACT */}
                 <li

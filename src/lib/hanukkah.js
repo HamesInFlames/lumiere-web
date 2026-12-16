@@ -8,6 +8,15 @@
 // While it is an empty string, buttons show a disabled "Pre-orders open soon" state.
 export const HANUKKAH_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdW6JbpyMUD_k6a8jj68ViyUmIPnR57jVafjx6tm9PZ1CdkIA/viewform";
 
+// Season switch. While true, /hanukkah shows a short "season is over" message,
+// the header link is hidden and the page is left out of the sitemap.
+// For next year: update the dates, prices and form URL below, then set this to false.
+export const HANUKKAH_CLOSED = true;
+export const HANUKKAH_CLOSED_MESSAGE = {
+  title: "Hanukkah 2026 pre-orders are closed",
+  text: "Thank you to everyone who ordered sufganiyot this year. The season ended on Saturday, December 12. We hope to see you again next Hanukkah.",
+};
+
 export const HANUKKAH_TITLE = "Hanukkah 2026 sufganiyot pre-order";
 export const HANUKKAH_INTRO = "Hanukkah sufganiyot / donuts. Pre-order only, pay at pickup in the shop.";
 
