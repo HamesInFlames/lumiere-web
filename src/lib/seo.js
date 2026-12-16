@@ -93,9 +93,10 @@ const STATIC_META = {
     image: DEFAULT_IMAGE,
   },
   hanukkah: {
-    title: "Hanukkah 2026 Sufganiyot Pre-Order | Lumière Pâtisserie, Thornhill",
+    // Season closed (see HANUKKAH_CLOSED in src/lib/hanukkah.js). Update both lines when it reopens.
+    title: "Hanukkah 2026 Pre-Orders Are Closed | Lumière Pâtisserie, Thornhill",
     description:
-      "Pre-order Hanukkah 2026 sufganiyot (donuts) from Lumière Pâtisserie: 3 Classic flavours at $3.95 and 8 Fancy flavours at $7.25. Pickup Dec 4–12, pay in the shop.",
+      "Hanukkah 2026 sufganiyot pre-orders at Lumière Pâtisserie are closed. The season ended on December 12. Thank you to everyone who ordered.",
     path: "/hanukkah",
     image: DEFAULT_IMAGE,
   },

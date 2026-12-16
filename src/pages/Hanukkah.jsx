@@ -1,9 +1,13 @@
 // src/pages/Hanukkah.jsx
+import { Link, Navigate } from "react-router-dom";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePageMeta } from "../lib/usePageMeta";
 import { pageMeta } from "../lib/seo";
 import {
   HANUKKAH_FORM_URL,
+  HANUKKAH_CLOSED,
+  HANUKKAH_CLOSED_MESSAGE,
+  isSeasonNoticeActive,
   HANUKKAH_TITLE,
   HANUKKAH_INTRO,
   HANUKKAH_TIERS,
@@ -132,7 +136,27 @@ function Lightbox({ index, onClose, onStep }) {
   );
 }
 
+/** Shown while HANUKKAH_CLOSED is true: the season is over, no ordering. */
+function HanukkahClosed() {
+  usePageMeta(pageMeta("hanukkah"), null);
+  return (
+    <div className="hk-page hk-closed">
+      <h1>{HANUKKAH_CLOSED_MESSAGE.title}</h1>
+      <p>{HANUKKAH_CLOSED_MESSAGE.text}</p>
+      <Link className="hk-btn" to="/menu">
+        See our menu
+      </Link>
+    </div>
+  );
+}
+
 export default function Hanukkah() {
+  if (!HANUKKAH_CLOSED) return <HanukkahOpen />;
+  // After the notice date the closed message goes away too: send visitors home.
+  return isSeasonNoticeActive() ? <HanukkahClosed /> : <Navigate to="/" replace />;
+}
+
+function HanukkahOpen() {
   usePageMeta(pageMeta("hanukkah"), null);
 
   const [openIndex, setOpenIndex] = useState(null);

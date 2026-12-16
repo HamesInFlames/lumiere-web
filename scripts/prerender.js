@@ -10,6 +10,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  HANUKKAH_CLOSED,
+  HANUKKAH_CLOSED_MESSAGE,
   HANUKKAH_TITLE,
   HANUKKAH_INTRO,
   HANUKKAH_TIERS,
@@ -104,8 +106,7 @@ const navHtml = `<header>
 <nav aria-label="Main">
 <a href="/">Home</a>
 <a href="/menu">Menu</a>
-<a href="/hanukkah">Hanukkah Pre-Order</a>
-<a href="/contact">Contact Us</a>
+${HANUKKAH_CLOSED ? "" : '<a href="/hanukkah">Hanukkah Pre-Order</a>\n'}<a href="/contact">Contact Us</a>
 </nav>
 </header>`;
 
@@ -169,6 +170,11 @@ ${sections.join("\n")}`);
 
 // Mirrors src/pages/Hanukkah.jsx: title, steps, pickup days, flavours by tier.
 function hanukkahBody() {
+  if (HANUKKAH_CLOSED) {
+    return shell(`<h1>${escapeHtml(HANUKKAH_CLOSED_MESSAGE.title)}</h1>
+<p>${escapeHtml(HANUKKAH_CLOSED_MESSAGE.text)}</p>
+<p><a href="/menu">See our menu</a></p>`);
+  }
   const steps = HANUKKAH_STEPS.map((s) => `<li><strong>${escapeHtml(s.title)}</strong>: ${escapeHtml(s.text)}</li>`).join("\n");
   const days = HANUKKAH_DAYS.map((d) => `<li>${escapeHtml(d.label)}</li>`).join("\n");
   const tiers = HANUKKAH_TIERS.map((t) => {
@@ -298,7 +304,9 @@ writeFileEnsured(path.join(DIST, "404.html"), template);
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  outputs.map((o) => `  <url><loc>${escapeHtml(absoluteUrl(o.urlPath))}</loc></url>`).join("\n") +
+  outputs
+    .filter((o) => !(HANUKKAH_CLOSED && o.urlPath === "/hanukkah"))
+    .map((o) => `  <url><loc>${escapeHtml(absoluteUrl(o.urlPath))}</loc></url>`).join("\n") +
   `\n</urlset>\n`;
 writeFileEnsured(path.join(DIST, "sitemap.xml"), sitemap);
 
@@ -359,5 +367,5 @@ writeFileEnsured(path.join(DIST, "serve.json"), JSON.stringify(serveConfig, null
 
 console.log(
   `prerender: ${outputs.length} pages (${products.length} products), ` +
-    `${outputs.length} sitemap URLs, ${redirects.length} redirects -> ${SITE_URL}`
+    `${outputs.filter((o) => !(HANUKKAH_CLOSED && o.urlPath === "/hanukkah")).length} sitemap URLs, ${redirects.length} redirects -> ${SITE_URL}`
 );
