@@ -1,5 +1,5 @@
 // src/pages/Hanukkah.jsx
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePageMeta } from "../lib/usePageMeta";
 import { pageMeta } from "../lib/seo";
@@ -7,6 +7,7 @@ import {
   HANUKKAH_FORM_URL,
   HANUKKAH_CLOSED,
   HANUKKAH_CLOSED_MESSAGE,
+  isSeasonNoticeActive,
   HANUKKAH_TITLE,
   HANUKKAH_INTRO,
   HANUKKAH_TIERS,
@@ -150,7 +151,9 @@ function HanukkahClosed() {
 }
 
 export default function Hanukkah() {
-  return HANUKKAH_CLOSED ? <HanukkahClosed /> : <HanukkahOpen />;
+  if (!HANUKKAH_CLOSED) return <HanukkahOpen />;
+  // After the notice date the closed message goes away too: send visitors home.
+  return isSeasonNoticeActive() ? <HanukkahClosed /> : <Navigate to="/" replace />;
 }
 
 function HanukkahOpen() {

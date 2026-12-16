@@ -1,0 +1,56 @@
+/* Season-over notice bar (src/components/SeasonNotice.jsx) */
+.season-notice {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90; /* under the header (100) and the mobile menu (1000+) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 56px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.season-notice p {
+  margin: 0;
+}
+
+.season-notice-close {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.season-notice-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+@media (max-width: 600px) {
+  .season-notice {
+    padding: 10px 52px 10px 16px;
+    font-size: 14px;
+    text-align: left;
+    justify-content: flex-start;
+  }
+}
+
+/* Leave room so the bar never covers the end of the footer. */
+body:has(.season-notice) {
+  padding-bottom: 48px;
+}

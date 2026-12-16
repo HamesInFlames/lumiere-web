@@ -17,6 +17,19 @@ export const HANUKKAH_CLOSED_MESSAGE = {
   text: "Thank you to everyone who ordered sufganiyot this year. The season ended on Saturday, December 12. We hope to see you again next Hanukkah.",
 };
 
+// The "season is over" statement (site-wide notice bar and the /hanukkah closed page)
+// shows up to and including this date, Toronto time, then goes away by itself:
+// the bar is no longer rendered and /hanukkah sends visitors to the home page.
+export const HANUKKAH_NOTICE_UNTIL = "2026-12-23";
+export const HANUKKAH_NOTICE_TEXT = "Our Hanukkah 2026 sufganiyot season is over. Thank you for all your orders!";
+
+/** True while the season is closed and the notice date has not passed (Toronto time). */
+export function isSeasonNoticeActive(now = new Date()) {
+  if (!HANUKKAH_CLOSED) return false;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(now); // YYYY-MM-DD
+  return today <= HANUKKAH_NOTICE_UNTIL;
+}
+
 export const HANUKKAH_TITLE = "Hanukkah 2026 sufganiyot pre-order";
 export const HANUKKAH_INTRO = "Hanukkah sufganiyot / donuts. Pre-order only, pay at pickup in the shop.";
 

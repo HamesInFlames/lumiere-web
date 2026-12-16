@@ -7,6 +7,7 @@ import Menu from "./pages/Menu.jsx";
 import Hanukkah from "./pages/Hanukkah.jsx";
 import Contact from "./pages/Contact.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
+import SeasonNotice from "./components/SeasonNotice.jsx";
 import ProductPage from "./pages/Products/Product";
 
 function ProductsRedirect() {
@@ -56,6 +57,7 @@ export default function App() {
       <Header onHeight={onHeaderHeight} />
       <MainContent />
       <Footer />
+      <SeasonNotice />
     </BrowserRouter>
   );
 }

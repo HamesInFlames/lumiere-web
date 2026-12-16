@@ -367,5 +367,5 @@ writeFileEnsured(path.join(DIST, "serve.json"), JSON.stringify(serveConfig, null
 
 console.log(
   `prerender: ${outputs.length} pages (${products.length} products), ` +
-    `${outputs.length} pages prerendered, ${redirects.length} redirects -> ${SITE_URL}`
+    `${outputs.filter((o) => !(HANUKKAH_CLOSED && o.urlPath === "/hanukkah")).length} sitemap URLs, ${redirects.length} redirects -> ${SITE_URL}`
 );
